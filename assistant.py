@@ -1,6 +1,6 @@
 # Free local assistant using Ollama and a configurable language model.
 # Requires Python 3.9+ and Ollama (https://ollama.com).
-# Download the default model: ollama pull qwen2.5:7b
+# Download the default model: ollama pull qwen3.5:9b
 # Start Ollama, then run: python assistant.py
 # Type /clear to reset the conversation or /quit to exit.
 # Set OLLAMA_MODEL to another pulled model for more capability or lower memory use.
@@ -19,7 +19,7 @@ import urllib.request
 import urllib.parse
 from html.parser import HTMLParser
 
-MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b")
+MODEL = os.environ.get("OLLAMA_MODEL", "qwen3.5:9b")
 URL = "http://127.0.0.1:11434/api/chat"
 SYSTEM = {"role": "system", "content": "You are a helpful assistant. Think carefully, give accurate answers, and admit uncertainty."}
 

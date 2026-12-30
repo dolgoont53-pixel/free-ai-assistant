@@ -2,16 +2,15 @@
 
 Chat with a local [Ollama](https://ollama.com/) model, search a codebase, and dictate questions in English. Use the Windows desktop app for longer answers or open Browser Lite for quick questions. Local chat needs no API key or subscription.
 
-**[Download for Windows x64](https://github.com/dolgoont53-pixel/free-ai-assistant/releases/download/v1.2.0/Local-Assistant-Local-Setup.exe)** · **[Portable Browser Lite](https://github.com/dolgoont53-pixel/free-ai-assistant/releases/download/v1.2.0/Browser-Lite.zip)** · [Release notes and checksums](https://github.com/dolgoont53-pixel/free-ai-assistant/releases/tag/v1.2.0)
+**[How to download and install](Download-and-Install/README.md)** · [Windows installer](https://github.com/dolgoont53-pixel/free-ai-assistant/releases/download/v1.2.0/Local-Assistant-Local-Setup.exe) · [Portable Browser Lite](https://github.com/dolgoont53-pixel/free-ai-assistant/releases/download/v1.2.0/Browser-Lite.zip) · [Release notes](https://github.com/dolgoont53-pixel/free-ai-assistant/releases/tag/v1.2.0)
 
 ![Browser Lite showing the local model, message box, Code button and microphone](docs/browser-lite.png)
 
 ## Get started
 
-1. Install [Ollama for Windows](https://ollama.com/download/windows) and open it.
-2. Choose one of the downloads above. Both include Python and the English speech model. Chat models are separate downloads.
-3. **Desktop** — Run the installer, open Local Assistant from Start, and click the model name or **Set up chat**. Choose **Qwen 3.5 4B** for a smaller download or **9B** for Deep mode. The app reuses installed models.
-4. **Portable Browser Lite** — Extract the whole ZIP, then double-click `Start Browser Lite.cmd`. Leave the launcher open while chatting. If you need a model, run `ollama pull qwen3.5:4b` in a terminal, then refresh the page.
+For the easiest setup, install [Ollama for Windows](https://ollama.com/download/windows), then run the Windows installer above. It includes both the desktop app and Browser Lite. Open **Local Assistant → Set up chat** and download **Qwen 3.5 · 4B** once for both modes.
+
+Follow the [step-by-step installation guide](Download-and-Install/README.md) for both download options, or [troubleshoot a setup problem](Download-and-Install/Troubleshooting.md).
 
 The Windows installer is unsigned. You can [verify the SHA-256 checksums](https://github.com/dolgoont53-pixel/free-ai-assistant/releases/download/v1.2.0/SHA256SUMS.txt) or [run from source](#run-from-source). The desktop window uses [Microsoft Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
 

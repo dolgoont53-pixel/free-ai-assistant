@@ -8,5 +8,5 @@
 *.pyd binary
 *.gz binary
 *.png binary
-encoding/qwen.json -text -diff linguist-vendored
-voice/speech-worker.js -text -diff linguist-vendored
+local_assistant/encoding/qwen.json -text -diff linguist-vendored
+local_assistant/voice/speech-worker.js -text -diff linguist-vendored

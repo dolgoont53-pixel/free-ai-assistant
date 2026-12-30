@@ -62,7 +62,7 @@ public sealed class AssistantWindow : Form {
         }
     }
     public async Task OpenAsync() {
-        var info = new ProcessStartInfo(Path.Combine(dir,@"runtime\python.exe"),"-I -B -S -u host.py");
+        var info = new ProcessStartInfo(Path.Combine(dir,@"runtime\python.exe"),"-I -B -S -u -m local_assistant.host");
         info.WorkingDirectory = Path.Combine(dir,"app");
         info.UseShellExecute=false;
         info.CreateNoWindow=true;

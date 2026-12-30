@@ -5,7 +5,7 @@ import re
 import warnings
 from decimal import Decimal
 
-from calculator import calculate
+from .calculator import calculate
 
 CODE = re.compile(r"\b(code|coding|debug|debugger|script|function|program|algorithm|python|javascript|typescript|html|css|sql|rust|traceback|exception|bug|refactor|compiler|pytest|unit tests?|stack trace|react|nodejs|java|golang|kotlin|swift|django|fastapi|npm|typescript|segfault|dockerfile|codebase|pull request|git diff|regex|pandas|flask|runtime error|syntaxerror|typeerror|indexerror|nameerror|nullpointerexception)\b|\bC(?:\+\+|#)|\.(?:py|tsx?|jsx?|cpp|rs|go|cs)\b|" + chr(96)*3, re.I)
 MATH = re.compile(r"\b(solve|proof|ratio|math|equation|calculate|how many|how much|percent|algebra|probability|average|count|mean|total)\b|\d\s*[-+*/=]\s*\d|%", re.I)

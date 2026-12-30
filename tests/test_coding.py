@@ -1,14 +1,10 @@
 import io
 import json
 import unittest
-import sys
-from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parent))
-import assistant as app
-from quality import check_answer
-import project
+from local_assistant import assistant as app, project
+from local_assistant.quality import check_answer
 
 def source(title,text):
     return dict(title=title,text=text,url='')

@@ -6,8 +6,8 @@ import sys
 import threading
 from http.cookies import SimpleCookie
 from http.server import ThreadingHTTPServer
-import assistant
-import desktop
+
+from . import assistant, desktop
 
 SMALL = 'qwen3.5:4b'
 LARGE = 'qwen3.5:9b'

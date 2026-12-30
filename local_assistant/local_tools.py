@@ -6,7 +6,7 @@ import re
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from calculator import TOOL, calculate
+from .calculator import TOOL, calculate
 
 
 def schema(name, description, properties):

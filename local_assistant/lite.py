@@ -2,9 +2,9 @@
 import json
 import os
 import datetime
-import assistant
-import project
-from quality import classify,check_answer
+
+from . import assistant, project
+from .quality import classify, check_answer
 
 MODELS=('qwen3.5:4b','qwen3.5:2b')
 WINDOW=4096

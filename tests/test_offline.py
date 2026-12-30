@@ -3,13 +3,11 @@ import io
 import json
 import sys
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import assistant as app
-from local_tools import column_stats, solve_linear
-from quality import check_answer, classify, options
+from local_assistant import assistant as app
+from local_assistant.local_tools import column_stats, solve_linear
+from local_assistant.quality import check_answer, classify, options
 
 TABLE = {"title": "demo.csv", "url": "", "text": "Month,Amount\nJan,1.2\nFeb,2.1\nMar,\n"}
 

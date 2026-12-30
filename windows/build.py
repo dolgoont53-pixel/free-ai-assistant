@@ -21,13 +21,18 @@ PACKAGES = {
     "nsis": ("https://api.nuget.org/v3-flatcontainer/nsis-tool/3.13.0/nsis-tool.3.13.0.nupkg",
              "11b9880836e6d25389a63d2d3f547fd8638c094e5bed4b7ae436e252f8511e3c"),
 }
-COMMON = ["assistant.py", "calculator.py", "desktop.py", "knowledge.py", "lite.py",
-          "local_tools.py", "project.py", "quality.py", "voice.js",
-          "encoding/Apache-2.0.txt", "encoding/NOTICE.txt", "encoding/qwen.json",
-          "encoding/tokenizers.pyd", "browser-ui/index.html", "browser-ui/app.js",
-          "browser-ui/app.css", "voice/LICENSE.txt", "voice/NOTICE.txt", "voice/model-readme.txt",
-          "voice/en-us-0.15.tar.gz", "voice/speech-worker.js", "voice/capture.js"]
-DESKTOP = ["host.py", "index.html", "app.css", "app.js"]
+# Ship only known runtime files, even when building from a working checkout.
+COMMON = ["desktop.py"] + ["local_assistant/" + path for path in (
+    "__init__.py", "assistant.py", "calculator.py", "desktop.py", "knowledge.py",
+    "lite.py", "local_tools.py", "project.py", "quality.py",
+    "encoding/Apache-2.0.txt", "encoding/NOTICE.txt", "encoding/qwen.json",
+    "encoding/tokenizers.pyd", "ui/lite/index.html", "ui/lite/app.js", "ui/lite/app.css",
+    "voice/LICENSE.txt", "voice/NOTICE.txt", "voice/model-readme.txt",
+    "voice/en-us-0.15.tar.gz", "voice/speech-worker.js", "voice/capture.js", "voice/voice.js",
+)]
+DESKTOP = ["local_assistant/" + path for path in (
+    "host.py", "ui/desktop/index.html", "ui/desktop/app.css", "ui/desktop/app.js",
+)]
 
 
 def unpack(name, work):

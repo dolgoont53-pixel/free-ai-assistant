@@ -1,6 +1,6 @@
 __pycache__/
 *.py[cod]
-!encoding/tokenizers.pyd
+!local_assistant/encoding/tokenizers.pyd
 .venv/
 venv/
 .pytest_cache/
@@ -11,6 +11,8 @@ venv/
 !.env.example
 *.key
 *.pem
+*.pfx
+*.p12
 *.log
 *.wav
 *.sqlite*

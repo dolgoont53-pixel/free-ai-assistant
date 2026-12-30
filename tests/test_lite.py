@@ -1,15 +1,12 @@
 import json
-from pathlib import Path
 import io
-import sys
 import threading
 import unittest
 from unittest.mock import patch
 import urllib.request
 import urllib.error
 
-sys.path.insert(0,str(Path(__file__).resolve().parent))
-import assistant,desktop,lite,project
+from local_assistant import assistant, desktop, lite, project
 
 class BrowserTests(unittest.TestCase):
     def setUp(self):

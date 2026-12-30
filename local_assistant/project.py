@@ -25,7 +25,7 @@ _counts = collections.OrderedDict()
 @functools.lru_cache(maxsize=1)
 def tokenizer():
     try:
-        from encoding.tokenizers import Tokenizer
+        from .encoding.tokenizers import Tokenizer
     except ImportError:
         try:
             from tokenizers import Tokenizer

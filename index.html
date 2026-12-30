@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local assistant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+<script src="voice.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#154f46"/><path d="M7 21 13 10l6 11m-4 0 5-9 5 9" stroke="#e6f8d2" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg> Local assistant</div>
+  <button class="model" id="chooseModel" title="Manage local models" aria-haspopup="dialog"><i></i><span id="setupLabel">Set up chat</span><span id="model">Starting</span></button>
+  <div class="right"><button id="prefs" class="icon" title="Preferences" aria-label="Preferences" data-icon="settings"></button><button id="fresh" data-icon="new">New chat</button></div>
+</header>
+<main>
+  <section id="intro">
+    <svg class="landscape" viewBox="0 0 236 94" aria-hidden="true">
+      <defs><clipPath id="hill"><path d="M7 79Q25 75 52 55L72 42Q77 39 81 43L104 57L135 28Q140 23 146 28L181 56Q203 73 229 79Z"/></clipPath></defs>
+      <circle cx="101" cy="32" r="20" fill="#edb466"/>
+      <g clip-path="url(#hill)"><path d="M5 14H236V80H5Z" fill="#c5dbcd"/>
+      <path d="M-1 79 72 39 112 64 140 26Q141 47 169 53T239 79" fill="#74a898"/>
+      <path d="M19 79Q61 45 106 67T203 60L250 82" fill="#246859"/>
+      <g id="contours" fill="none" stroke="#f7f8ef" stroke-width="1.25"></g></g>
+      <path d="M6 79H230M63 85H172M101 91H135" stroke="#34665c" stroke-linecap="round"/>
+      <path d="M169 23q5-1 8 3 3-6 9-6M193 35q4-2 7 1 1-4 6-5M37 34q3-1 6 2 1-4 5-4" stroke="#34665c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h1>What can I help with?</h1>
+    <p>Chat with your local model, explore a file or work through a problem.</p>
+  </section>
+  <section id="thread" aria-label="Conversation"></section>
+  <div id="stage" role="status" hidden></div>
+  <div id="dock">
+    <div id="composer">
+      <div id="codeBar" hidden><button id="addProject" data-icon="attach">Add folder</button><span>1M searchable tokens · 16K model window</span></div>
+      <input id="projectInput" type="file" webkitdirectory multiple hidden>
+      <div id="chips"></div>
+      <section id="voicePanel" aria-label="Voice recording" hidden>
+        <div id="voiceCapture">
+          <span class="voiceDot"></span>
+          <span id="voiceState" role="status">Starting</span>
+          <span id="voiceTime">0:00</span>
+          <canvas id="voiceLevel" width="400" height="56" aria-hidden="true"></canvas>
+          <button id="voiceCancel" title="Discard recording" aria-label="Cancel recording" data-icon="x"></button>
+          <button id="voiceStop" data-icon="stop">Stop</button>
+        </div>
+        <div id="voiceWords" dir="auto"></div>
+        <div id="voiceReview" hidden>
+          <audio id="voicePlayer" controls preload="metadata" aria-label="Play your recording"></audio>
+          <a id="voiceSave" download="recording.wav" title="Save WAV recording">Save audio</a>
+          <button id="voiceDiscard" title="Discard recording" aria-label="Discard recording" data-icon="x"></button>
+        </div>
+      </section>
+      <textarea id="input" placeholder="Ask anything…" rows="2" aria-label="Message" maxlength="10000" autofocus></textarea>
+      <div class="toolbar">
+        <button class="icon" id="attach" data-icon="attach" title="Attach text, code or a picture" aria-label="Attach files"></button>
+        <input type="file" id="files" multiple hidden accept="text/*,.txt,.md,.log,.py,.css,.js,.ts,.json,.java,.cpp,.rs,.go,.csv,.html,.xml,.yaml,.toml,.sql,.c,.h,.cs,.tsx,.jsx,.jpg,.jpeg,.png,.webp">
+        <div class="tools">
+          <button id="openTools" data-icon="globe" aria-expanded="false" aria-controls="menu">Tools</button>
+          <div id="menu" hidden>
+            <button id="projectMenu" data-icon="attach">Add code folder</button>
+            <button data-prefix="/find " data-icon="search">Find in files</button>
+            <button data-prefix="/symbols " data-icon="code">List symbols</button>
+            <button data-prefix="/lint " data-icon="code">Check syntax</button>
+            <button id="fullMenu" data-icon="book">Full 1M context…</button>
+            <button data-prefix="/search " data-icon="search" id="search">Search Wikipedia</button>
+            <button data-prefix="/web " data-icon="globe">Read a webpage</button>
+            <button data-prefix="/calc " data-icon="calc">Calculate</button>
+            <button data-prefix="/solve " data-icon="calc">Solve for x</button>
+            <button data-prefix="/stats " data-icon="book">Column statistics</button>
+            <button data-prefix="/check " data-icon="deep">Double-check answer</button>
+          </div>
+        </div>
+        <button id="codeMode" data-icon="code" aria-pressed="false" title="Coding mode and project search">Code</button>
+        <button id="deep" data-icon="deep" aria-pressed="false" title="Use deep reasoning for the next message">Deep</button>
+        <button id="mic" class="icon" aria-label="Record voice" title="Record voice in English" data-icon="mic"></button>
+        <button id="send" class="icon" aria-label="Send" title="Send" data-icon="send" disabled></button>
+      </div>
+    </div>
+    <div id="hint" role="status"></div>
+  </div>
+  <div id="ideas">
+    <button data-icon="code" data-prompt="Review this code for mistakes and suggest a fix.&#10;&#10;">Review code</button>
+    <button data-icon="book" data-prompt="Explain how neural networks learn, using a small example.">Explain a concept</button>
+    <button data-icon="calc" data-prompt="A bike is discounted by 20% and now costs $144. What was its original price? Check the answer.">Solve a problem</button>
+  </div>
+</main>
+<footer>Local chat <span>·</span> Only search and webpage requests use the internet.</footer>
+<dialog id="settings">
+  <div class="heading"><h2>Preferences</h2><button class="icon" data-icon="x" id="close" aria-label="Close"></button></div>
+  <section id="liteLink"><a href="/browser-lite" target="_blank" rel="noopener noreferrer">Open Browser Lite ↗</a>
+  <p>Start a separate chat in your browser with a smaller local model, a 4K window and shorter replies. Your current chat and attachments stay here.</p></section>
+  <label for="note">What should your assistant remember?</label>
+  <p>Your instructions are saved in this app and apply to new chats. Leave out sensitive information.</p>
+  <textarea id="note" rows="5" maxlength="1200" placeholder="For example, explain unfamiliar terms and use Python examples."></textarea>
+  <p>New chat clears this conversation and its attachments. Closing the window also clears them.</p>
+  <div class="actions"><button id="forget">Clear preferences</button><button id="save">Save</button></div>
+</dialog>
+<dialog id="fullDialog" aria-labelledby="fullTitle">
+ <div class="heading"><h2 id="fullTitle">Full 1M context</h2></div>
+ <p>This sends all attached text and recent messages to a separate local model. The question and reply share the million-token window.</p>
+ <p>Only use this on a high-memory machine with a compatible model already installed. The default is nemotron-3-nano:30b. Qwen 3.5 on this PC uses project search instead.</p>
+ <div class="actions"><button id="fullCancel">Cancel</button><button id="fullUse">Use for next message</button></div>
+</dialog>
+<dialog id="models" aria-labelledby="modelTitle">
+ <div class="heading"><h2 id="modelTitle">Local models</h2><button class="icon" id="closeModels" aria-label="Close models" data-icon="x"></button></div>
+ <p id="availability" role="status">Checking Ollama…</p>
+ <div id="ollamaHelp" hidden>
+  <p>Install Ollama and open it, then check again. Voice recording and calculations work on their own.</p>
+  <a href="https://ollama.com/download/windows" target="_blank" rel="noopener noreferrer">Get Ollama for Windows ↗</a>
+ </div>
+ <div id="modelChoices" hidden>
+  <div class="option"><div><strong>Qwen 3.5 · 4B</strong><small>Faster on modest PCs · 3.3 GB</small></div><button id="pick4"></button></div>
+  <div class="option"><div><strong>Qwen 3.5 · 9B</strong><small>More capable · 6.6 GB</small></div><button id="pick9"></button></div>
+  <p>Choose a default for regular chat. Deep uses the 9B model for one message. Downloads use your internet connection and are stored by Ollama.</p>
+ </div>
+ <div class="actions"><button id="retry">Check again</button><button id="stopPull" hidden>Cancel download</button><button id="modelsDone">Done</button></div>
+</dialog>
+
+</body></html>

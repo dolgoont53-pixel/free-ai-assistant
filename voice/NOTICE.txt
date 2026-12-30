@@ -1,0 +1,16 @@
+Offline voice input
+
+vosk-browser 0.0.8 by Ciaran O'Reilly and contributors
+https://github.com/ccoreilly/vosk-browser
+Apache License 2.0. The bundled worker was extracted as a standalone file,
+dynamic function generation was replaced by static wrappers for compatibility
+with strict browser security policies, and the debug serialization of audio
+messages was removed. Persistent model caching was disabled to use
+in-memory storage only. Includes the Vosk API WebAssembly recognizer.
+
+Vosk speech recognition by Alpha Cephei and contributors
+https://github.com/alphacep/vosk-api
+Small English (US) model vosk-model-small-en-us-0.15, Apache License 2.0
+https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+Repackaged from ZIP into a tar.gz with a model/ prefix. Model weights
+are unchanged. See LICENSE.txt and model-readme.txt.

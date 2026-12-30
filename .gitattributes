@@ -1,0 +1,12 @@
+* text=auto
+*.cmd text eol=crlf
+*.py text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.pyd binary
+*.gz binary
+*.png binary
+encoding/qwen.json -text -diff linguist-vendored
+voice/speech-worker.js -text -diff linguist-vendored

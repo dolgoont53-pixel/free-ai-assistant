@@ -1,0 +1,8 @@
+Qwen3.5-9B tokenizer data by Qwen, Apache 2.0
+https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/tokenizer.json
+SHA-256 5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42
+Hugging Face Tokenizers 0.22.2, Apache 2.0
+https://files.pythonhosted.org/packages/65/71/0670843133a43d43070abeb1949abfdef12a86d490bea9cd9e18e37c5ff7/tokenizers-0.22.2-cp39-abi3-win_amd64.whl
+SHA-256 c9ea31edff2968b44a88f97d784c2f16dc0729b8b143ed004699ebca91f05c48
+Only the original Windows x64 native extension and tokenizer data are used.
+No model weights are bundled.

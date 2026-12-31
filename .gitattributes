@@ -8,5 +8,7 @@
 *.pyd binary
 *.gz binary
 *.png binary
+*.mp4 binary
+*.svg text eol=lf
 local_assistant/encoding/qwen.json -text -diff linguist-vendored
 local_assistant/voice/speech-worker.js -text -diff linguist-vendored

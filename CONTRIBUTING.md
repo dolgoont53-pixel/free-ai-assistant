@@ -1,4 +1,4 @@
-# Contributing to Free AI Assistant
+# Contributing to Mosspeak
 
 For installation help, see [Download and install](Download-and-Install/README.md). To report a problem, [open an issue](https://github.com/dolgoont53-pixel/free-ai-assistant/issues/new/choose). Include the edition, version, steps to reproduce and a small example with private details removed.
 
@@ -14,6 +14,7 @@ For chat, install [Ollama](https://ollama.com/download) and run `ollama pull qwe
 | Start the terminal assistant | `py -3 -B assistant.py` |
 | Run all offline tests | `py -3 -B -m unittest discover -v` |
 | Run the Browser Lite tests | `py -3 -B -m unittest tests.test_lite` |
+| Reproduce the search benchmark | `py -3 -B benchmarks/search.py` |
 | Build the Windows packages | `py -3 -B windows/build.py` |
 
 Browser Lite prints its local address, normally `http://127.0.0.1:8765/`. Stop it with **Ctrl+C**. The terminal assistant accepts `/help` and `/quit`.

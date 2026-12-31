@@ -1,4 +1,6 @@
-# Download and install Free AI Assistant
+# Download and install Mosspeak
+
+Mosspeak is the new name for Free AI Assistant. The current Windows release appears as **Local Assistant** in Start. [Watch the walkthrough](https://dolgoont53-pixel.github.io/free-ai-assistant/#demo) to see it in action.
 
 **Windows x64 · Version 1.2.0**
 

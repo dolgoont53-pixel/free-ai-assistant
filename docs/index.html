@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5e9">
+  <title>Mosspeak · Local AI and code search for Windows</title>
+  <meta name="description" content="Search your project, check Python code and dictate questions on Windows. Use Ollama for local AI chat in the desktop app or Browser Lite.">
+  <meta property="og:title" content="Mosspeak · Explore your code on your own PC">
+  <meta property="og:description" content="A local coding assistant for Windows. Try the two-file Python demo before downloading.">
+  <meta property="og:image" content="https://dolgoont53-pixel.github.io/free-ai-assistant/social.png">
+  <meta property="og:url" content="https://dolgoont53-pixel.github.io/free-ai-assistant/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://dolgoont53-pixel.github.io/free-ai-assistant/">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="logo.svg" width="38" height="38" alt="">Mosspeak</a>
+  <nav aria-label="Main"><a href="#demo">Demo</a><a href="#download">Downloads</a><a class="repo" href="https://github.com/dolgoont53-pixel/free-ai-assistant">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span></span> Local AI for Windows</div>
+      <h1>Explore your code<br><em>on your own PC.</em></h1>
+      <p>Search a project, catch Python mistakes and ask questions by voice. Connect Ollama for local AI chat without a subscription.</p>
+      <div class="actions"><a class="button" href="#download">Download for Windows <span aria-hidden="true">↓</span></a><a class="watch" href="#demo"><span aria-hidden="true">▶</span> Watch 30s demo</a></div>
+    </div>
+  </section>
+  <section class="dark" id="demo">
+    <div class="wrap demo">
+      <div>
+        <div class="eyebrow">A two-file walkthrough</div>
+        <h2>Why do two orders<br>share a cart?</h2>
+        <p>A Python function remembers the last customer’s items. Step through the recorded results from Browser Lite to see where it went wrong.</p>
+        <div class="tabs" role="group" aria-label="Walkthrough steps">
+          <button aria-pressed="true" data-step="find">1. Find</button>
+          <button aria-pressed="false" data-step="lint">2. Check</button>
+          <button aria-pressed="false" data-step="fix">3. Fix</button>
+        </div>
+        <div class="snippet" aria-live="polite">
+          <section id="find">
+            <h3>/find add_item</h3>
+            <pre>cart.py:4      def add_item(item, cart=[]):
+checkout.py:3  from cart import add_item
+checkout.py:7  return add_item("tea")</pre>
+            <p>Three matches show where the function is defined, imported and called.</p>
+          </section>
+          <section id="lint" hidden>
+            <h3>/lint</h3>
+            <pre>cart.py  Line 4 — add_item shares a mutable default across calls. Check whether this is intended.
+checkout.py  Syntax OK</pre>
+            <p>Python creates the default list once. Every call that leaves out the cart gets that same list.</p>
+          </section>
+          <section id="fix" hidden>
+            <h3>Suggested edit · cart.py</h3>
+            <pre>def add_item(item, cart=None):
+    if cart is None:
+        cart = []
+    cart.append(item)
+    return cart</pre>
+            <p>Now each order gets a new list unless the caller passes one in.</p>
+          </section>
+        </div>
+        <a class="quiet" href="https://github.com/dolgoont53-pixel/free-ai-assistant/tree/main/examples">Get both sample files ↗</a>
+      </div>
+      <video controls playsinline preload="none" poster="demo-cover.png" width="1080" height="1920" aria-label="Silent 30-second walkthrough of the cart example. The steps are also available in text.">
+        <source src="demo.mp4" type="video/mp4">
+        <a href="demo.mp4">Download the captioned video</a>
+      </video>
+    </div>
+  </section>
+  <section class="wrap facts" aria-label="Capabilities">
+    <article><h3>Project search</h3><p>Search up to a million tokens of code. For AI questions, only selected passages enter the model’s smaller context window.</p><a href="https://github.com/dolgoont53-pixel/free-ai-assistant/tree/main/benchmarks">See the search benchmark ↗</a></article>
+    <article><h3>Local AI chat</h3><p>Use Qwen 3.5 4B in either edition or try 9B on desktop. Chat runs on your computer. Optional web commands contact external sites.</p><a href="https://github.com/dolgoont53-pixel/free-ai-assistant/blob/main/docs/guide.md">Compare models and modes ↗</a></article>
+    <article><h3>Offline dictation</h3><p>Speak a question in English. Check the transcript before sending it or save your audio as a WAV file.</p><a href="https://github.com/dolgoont53-pixel/free-ai-assistant/blob/main/docs/guide.md#voice-and-privacy">Read about privacy ↗</a></article>
+  </section>
+  <section id="download" class="wrap downloads">
+    <div class="eyebrow">Version 1.2.0 · Windows x64</div>
+    <h2>Choose your download</h2>
+    <p>For local chat, install <a href="https://ollama.com/download/windows">Ollama</a> and download Qwen 3.5 4B separately. The search and lint tools in the demo work without a chat model. The published app still appears as <strong>Local Assistant</strong> in Windows.</p>
+    <div class="choices">
+      <div><h3>Windows installer</h3><p>Get both desktop and Browser Lite. Open <strong>Set up chat</strong> to download your first model.</p><a class="button" href="https://github.com/dolgoont53-pixel/free-ai-assistant/releases/download/v1.2.0/Local-Assistant-Local-Setup.exe">Installer · 61 MB ↓</a></div>
+      <div><h3>Portable Browser Lite</h3><p>Extract the ZIP, then run <strong>Start Browser Lite.cmd</strong>. Keep the launcher open while you chat.</p><a class="button" href="https://github.com/dolgoont53-pixel/free-ai-assistant/releases/download/v1.2.0/Browser-Lite.zip">Portable ZIP · 61 MB ↓</a></div>
+    </div>
+    <p class="note">The Windows installer is unsigned. <a href="https://github.com/dolgoont53-pixel/free-ai-assistant/blob/main/Download-and-Install/Troubleshooting.md#check-a-download">Check the download</a> or <a href="https://github.com/dolgoont53-pixel/free-ai-assistant/blob/main/CONTRIBUTING.md">run from source</a>.</p>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="logo.svg" alt="" width="32" height="32">Mosspeak</a><a href="https://github.com/dolgoont53-pixel/free-ai-assistant/tree/main/Download-and-Install">Installation</a><a href="https://github.com/dolgoont53-pixel/free-ai-assistant/issues/new/choose">Feedback</a><a href="https://github.com/dolgoont53-pixel/free-ai-assistant/blob/main/LICENSE">MIT license</a></footer>
+</body>
+</html>

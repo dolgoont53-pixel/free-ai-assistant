@@ -1,4 +1,6 @@
-# Using Free AI Assistant
+# Using Mosspeak
+
+Mosspeak is the new name for Free AI Assistant. The examples below use the labels in version 1.2.0.
 
 [Download and install](../Download-and-Install/README.md) · [Troubleshooting](../Download-and-Install/Troubleshooting.md) · [Project home](../README.md)
 

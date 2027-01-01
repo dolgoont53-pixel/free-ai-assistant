@@ -7,7 +7,8 @@
   <strong><a href="https://dolgoont53-pixel.github.io/free-ai-assistant/#demo">Watch the 30-second demo</a></strong> ·
   <strong><a href="Download-and-Install/README.md">Installation guide</a></strong> ·
   <a href="docs/guide.md">User guide</a> ·
-  <a href="benchmarks/README.md">Benchmark</a>
+  <a href="benchmarks/README.md">Benchmark</a> ·
+  <a href="https://www.youtube.com/@MosspeakAI">Mosspeak on YouTube</a>
 </p>
 
 ## Download for Windows
@@ -25,7 +26,7 @@ The Windows installer is unsigned. [Check your download](Download-and-Install/Tr
 
 Why do two orders share one shopping cart? Attach the [two example files](examples/README.md) in Code mode. Run `/find add_item`, then `/lint` to spot the shared list on line 4. Both commands work without a model and leave the attached code unexecuted.
 
-[Watch the walkthrough](https://dolgoont53-pixel.github.io/free-ai-assistant/#demo) · [Download the video](https://dolgoont53-pixel.github.io/free-ai-assistant/demo.mp4) · [See Browser Lite](docs/browser-lite.png)
+[Watch the narrated demo](https://dolgoont53-pixel.github.io/free-ai-assistant/#demo) · [Watch on YouTube](https://www.youtube.com/shorts/uddCgfA82c0) · [Download the 60 fps video](https://dolgoont53-pixel.github.io/free-ai-assistant/demo.mp4?v=60fps) · [See Browser Lite](docs/browser-lite.png)
 
 ## What else can I do?
 

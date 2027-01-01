@@ -1,0 +1,44 @@
+WEBVTT
+
+1
+00:00:00.060 --> 00:00:02.880
+Two orders.
+Why are they sharing a cart?
+
+2
+00:00:03.020 --> 00:00:05.850
+Drop both Python files into Mosspeak.
+
+3
+00:00:06.000 --> 00:00:08.920
+Use /find to look up add_item.
+
+4
+00:00:09.060 --> 00:00:12.660
+There's the definition,
+the import, and the call.
+
+5
+00:00:13.000 --> 00:00:15.850
+Now run /lint. See line four?
+
+6
+00:00:15.960 --> 00:00:18.460
+Python creates that empty list once,
+
+7
+00:00:18.500 --> 00:00:20.780
+so both orders reuse it.
+
+8
+00:00:20.960 --> 00:00:22.860
+Set the default to None,
+
+9
+00:00:23.000 --> 00:00:25.980
+then create a fresh list
+inside the function.
+
+10
+00:00:26.060 --> 00:00:29.640
+Try the example in Mosspeak on GitHub.
